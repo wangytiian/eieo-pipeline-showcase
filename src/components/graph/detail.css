@@ -1,0 +1,120 @@
+/* Subgraph navigation stays in screen space, outside the zoom transform. */
+.group-navigation {
+  position:absolute;inset:20px 20px auto;display:flex;align-items:center;gap:16px;
+  z-index:10;pointer-events:none;
+}
+.group-navigation>*{pointer-events:auto}
+.group-navigation .brand button{font-size:15px;line-height:40px;color:#c3c9d4}
+.group-navigation .brand button:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.group-navigation .brand h1{letter-spacing:0;font-weight:600;font-size:16px;outline:none}
+.group-navigation h1 b{font:600 14px var(--mono);margin-right:4px}
+.group-context{display:flex;align-items:center;gap:8px;margin-left:4px;font-size:12px;color:#9ea7b6}
+.group-context::before{content:"";height:14px;width:1px;background:#ffffff26;margin-right:8px}
+.group-back{margin-left:auto;display:flex;align-items:center;gap:9px;padding:0 12px;height:40px;font-size:13px;color:#e2e5eb}
+.group-back:hover{background:#292c32}
+.group-back kbd{color:#b4bac6;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font:12px var(--mono)}
+.local-legend .strokes span:last-child::before{display:none}
+.group-frame {
+  position:absolute;border-radius:18px;box-shadow:inset 0 0 0 1px #ffffff20;
+  pointer-events:none;color:#c4cbd5;
+}
+.group-frame::before {
+  content:"";display:block;position:absolute;left:22px;top:0;height:1px;width:70px;
+  background:var(--tint);opacity:.77;
+}
+.group-caption {position:absolute;top:19px;left:22px;right:22px;display:flex;gap:10px;align-items:center;
+  font-size:14px;line-height:20px;letter-spacing:.015em}
+.group-caption svg {color:var(--tint)}
+.group-caption small {margin-left:auto;color:#a8b0bd;font-size:12px;letter-spacing:.045em}
+
+.stage :is(.react-flow__node-step,.react-flow__node-boundary){pointer-events:all!important;z-index:20!important}
+.stage .react-flow__node-boundary:has([data-lit=true]){z-index:25!important}
+.step-node,.boundary-node {
+  width:100%;height:100%;position:relative;display:block;
+  border-radius:11px;text-align:left;box-shadow:0 8px 24px #00000029,inset 0 0 0 1px #ffffff24;
+  transition:opacity .15s,box-shadow .15s var(--ease);
+}
+.step-node {padding:0 16px;background:#1b1d21}
+.step-node:hover,.step-node[data-active=true] {box-shadow:0 10px 24px #0003,inset 0 0 0 1px #ffffff52}
+.step-node[aria-pressed=true] {box-shadow:0 10px 24px #0003,inset 0 0 0 1.5px var(--tint)}
+.step-node[data-dim=true],.boundary-node[data-dim=true] {opacity:.45}
+.step-meta {
+  display:flex;align-items:center;justify-content:space-between;position:absolute;top:14px;left:16px;right:15px;
+}
+.step-meta b {font:600 13px/20px var(--mono);color:var(--tint);letter-spacing:.02em}
+.step-meta span{font-size:11px;line-height:18px;color:#bac8d7;display:flex;align-items:center;gap:6px}
+.step-meta span::before {content:"";width:5px;height:5px;border-radius:50%;background:#bac8d7}
+.step-meta [data-status=parallel]::before{background:none;box-shadow:0 0 0 1px #9cacc0}
+.step-meta [data-status=test]::before{background:#f2be72}
+.step-meta [data-status=current]::before{background:#55d4ca}
+.step-node strong {
+  position:absolute;left:16px;right:16px;top:37px;height:44px;display:flex;align-items:center;
+  font-size:16px;line-height:22px;font-weight:600;color:#f4f5f7;transition:translate .13s var(--ease)
+}
+.step-node:hover strong {translate:0 -1px}
+.step-output {
+  position:absolute;left:16px;right:16px;bottom:12px;padding-top:9px;border-top:1px solid #ffffff15;
+  color:#bbc3ce;font-size:14px;line-height:20px;white-space:nowrap
+}
+.boundary-node {background:#181a1e}
+.boundary-node h2 {height:43px;display:flex;gap:7px;align-items:center;padding-left:14px;letter-spacing:.03em;
+  font-size:13px;font-weight:600;color:#d3dae3;background:#202329;border-radius:11px 11px 0 0}
+.boundary-node h2 svg {color:var(--tint)}
+.socket {
+  position:absolute;left:5px;right:5px;height:36px;font-size:13px;line-height:18px;transform:translateY(-50%);
+  color:#d1d5dc;display:flex;align-items:center;padding:0 8px;gap:6px;text-align:left;border-radius:6px;white-space:nowrap
+}
+.socket-id{font:12px var(--mono);width:25px;color:#a8b0bd}
+.socket svg {margin-left:auto;width:13px;height:13px;color:#9ca6b6}
+.socket:is([data-lit=true],[aria-pressed=true]){color:var(--tint);background:#ffffff0a;z-index:2}
+.socket-tip {
+  position:absolute;bottom:calc(100% + 2px);left:0;min-width:100%;max-width:264px;width:max-content;white-space:normal;
+  background:#292d35;color:#f4f5f7;border:1px solid #ffffff2d;border-radius:6px;line-height:1.6;padding:6px 9px;
+  box-shadow:0 6px 14px #0004;pointer-events:none
+}
+[data-side=out] .socket-tip {right:0;left:auto}
+.detail-dot {width:10px;height:10px;position:absolute;border:2px solid currentColor;box-shadow:0 0 0 2px #101114;
+  pointer-events:none;border-radius:50%;z-index:4;}
+.detail-dot.east {background:currentColor;right:0;transform:translate(50%,-50%)}
+.detail-dot.west {background:#1b1d21;left:0;transform:translate(-50%,-50%)}
+.local-wire .edge-label text {font-size:12px}
+.local-wire .edge-label rect {fill:#191b20}
+.react-flow__edge-detail{pointer-events:none}
+
+/* One shared contour. The coordinates and the node handles always stay in the same viewport. */
+.morph-shell {display:none;position:absolute;left:0;top:0;z-index:30;border:1px solid;
+  pointer-events:none}
+.stage[data-transition] .morph-shell{display:block;contain:strict;will-change:transform,opacity;background:#1b1d2126}
+.stage[data-transition] .react-flow__viewport{will-change:transform}
+.stage[data-transition] :is(.react-flow__edges,.react-flow__node-module,.step-node,.boundary-node){will-change:opacity}
+.stage[data-transition] .react-flow__node-module[data-entry]{opacity:clamp(0,calc(var(--scene,1)*1.75),1)}
+.stage[data-transition] .module{box-shadow:none}
+.stage[data-transition]::after{content:"";position:absolute;inset:0;z-index:99;cursor:progress;touch-action:none}
+.stage[data-transition] :is(.group-navigation,.topbar,.legend,.guide,.quick-nav,.overview,.controls,.back){opacity:var(--chrome,1)}
+.stage[data-transition] :is(.react-flow__edges,.group-frame,.react-flow__node-module){opacity:var(--scene,1)}
+.stage[data-transition] .boundary-node[data-side=out]{--delay:.384}
+.stage[data-transition] :is(.step-node,.boundary-node){
+  transition:none;opacity:clamp(0,calc((var(--reveal,1) - var(--delay,0)) * 1.7),1)
+}
+.stage[data-transition] .spark{display:none}
+.stage:is([data-density=small],[data-density=tiny]) .step-output{display:none}
+.stage:is([data-density=small],[data-density=tiny]) .step-node strong{font-size:21px;line-height:26px;top:51px}
+.stage:is([data-density=small],[data-density=tiny]) .step-meta b{font-size:17px}
+.stage:is([data-density=small],[data-density=tiny]) .step-meta span{font-size:14px}
+.stage[data-density=tiny] .group-caption,.stage[data-density=tiny] .step-meta span{display:none}
+@media(max-width:920px) {
+  .group-navigation {inset:12px 12px auto;gap:8px;flex-wrap:wrap}
+  .group-navigation .brand {gap:8px}
+  .group-back kbd{display:none}
+  .group-context{font-size:11px}
+}
+@media(max-width:759px) {
+  .group-navigation .brand strong,.group-navigation .brand>span:first-of-type{display:none}
+  .group-navigation .brand :is(button,h1),.group-navigation h1 b {font-size:13px}
+  .group-navigation .brand {gap:6px}
+  .group-back {font-size:0;width:38px;height:38px;justify-content:center;gap:0;padding:0}
+  .group-back svg{width:18px;height:18px}
+  .group-context{order:3;width:100%;line-height:14px;pointer-events:none}
+  .group-context::before{display:none}
+  .stage[data-level=L2] .quick-nav{top:94px}
+}

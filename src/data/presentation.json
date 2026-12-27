@@ -1,0 +1,293 @@
+{
+  "modules": {
+    "story": {
+      "order": 1,
+      "title": "剧本与表演节拍规划",
+      "titleWrap": 5,
+      "roleWrap": 8,
+      "role": "把创意拆成动作、视角与分角色台词。",
+      "tags": ["导演工作台", "分镜时间轴"],
+      "accent": "T",
+      "x": 0,
+      "y": 200,
+      "steps": {
+        "story-1": "表演参考检索",
+        "story-2": "分镜与节拍编排",
+        "story-3": "视角与动作拆解",
+        "story-4": "对白时间标注"
+      },
+      "ports": {
+        "in:intent": {"row": 2, "label": "创意输入", "type": "T", "external": true},
+        "out:brief": {"row": 2, "label": "角色需求", "type": "T"},
+        "out:timing": {"row": 1, "label": "节拍与视角", "type": "T"},
+        "out:dialogue": {"row": 3, "label": "台词表", "type": "T"}
+      }
+    },
+    "assets": {
+      "order": 2,
+      "title": "角色与场景资产库",
+      "titleWrap": 5,
+      "roleWrap": 10,
+      "role": "按角色版本和镜头朝向选取素材。",
+      "tags": ["V8 场景库", "Blender"],
+      "accent": "I",
+      "x": 312,
+      "y": 200,
+      "steps": {
+        "assets-1": "角色外观基准选取",
+        "assets-2": "场景机位匹配",
+        "assets-3": "角色模型适用性评估",
+        "assets-4": "关节与衣物形变复核"
+      },
+      "ports": {
+        "in:brief": {"row": 2, "label": "角色需求", "type": "T"},
+        "out:models": {"row": 2, "label": "预演资产", "type": "D"},
+        "out:reference": {"row": 1, "label": "视图与机位", "type": "I"},
+        "out:characters": {"row": 3, "label": "角色视图", "type": "I"}
+      }
+    },
+    "previs": {
+      "order": 3,
+      "title": "3D 预演与空间深度导出",
+      "titleWrap": 6,
+      "roleWrap": 5,
+      "role": "排演走位，导出同机位画面与深度。",
+      "tags": ["Three.js", "WebGL"],
+      "accent": "D",
+      "x": 624,
+      "y": 200,
+      "steps": {
+        "previs-1": "相机与角色排演",
+        "previs-2": "运动轨迹与接触核查",
+        "previs-3": "空间深度与同帧导出",
+        "previs-4": "动作片段与源帧映射"
+      },
+      "ports": {
+        "in:models": {"row": 2, "label": "预演资产", "type": "D"},
+        "out:composition": {"row": 2, "label": "同帧依据", "type": "I"},
+        "in:timing": {"row": 1, "label": "节拍与台词", "type": "T"},
+        "out:depth": {"row": 1, "label": "动作深度", "type": "D"},
+        "out:tracks": {"row": 3, "label": "时轴与轨迹", "type": "D"},
+        "in:revision": {"row": 3, "label": "动作返修", "type": "F"}
+      }
+    },
+    "keyframes": {
+      "order": 4,
+      "title": "关键帧生成与精修",
+      "titleWrap": 5,
+      "roleWrap": 10,
+      "role": "分清构图与外观参考，审查候选帧。",
+      "tags": ["Cycles", "Seedream 5.5"],
+      "accent": "I",
+      "x": 936,
+      "y": 200,
+      "steps": {
+        "keyframes-1": "空场复用与补拍判断",
+        "keyframes-2": "同机位空场重建",
+        "keyframes-3": "参考用途与顺序编排",
+        "keyframes-4": "候选帧生成与审阅"
+      },
+      "ports": {
+        "in:composition": {"row": 2, "label": "同帧依据", "type": "I"},
+        "out:frame-package": {"row": 2, "label": "帧与清单", "type": "I"},
+        "in:reference": {"row": 1, "label": "视图与机位", "type": "I"},
+        "in:revision": {"row": 3, "label": "返修", "type": "F"}
+      }
+    },
+    "motion": {
+      "order": 5,
+      "title": "分段视频生成与续接",
+      "titleWrap": 4,
+      "roleWrap": 5,
+      "role": "按段试拍，用各自的衔接帧续拍。",
+      "tags": ["Seedance", "MiniMax H3"],
+      "accent": "V",
+      "x": 1248,
+      "y": 0,
+      "steps": {
+        "motion-1": "生成版本与授权核对",
+        "motion-2": "视频生成路径选择",
+        "motion-3": "参考组合对比测试",
+        "motion-4": "分段生成与路径对照",
+        "motion-5": "衔接帧选取与续拍"
+      },
+      "ports": {
+        "in:frame-package": {"row": 3, "label": "帧与清单", "type": "I"},
+        "out:segments": {"row": 1, "label": "片段与参数", "type": "V"},
+        "in:characters": {"row": 1, "label": "角色视图", "type": "I"},
+        "in:depth": {"row": 2, "label": "动作深度", "type": "D"},
+        "out:video": {"row": 3, "label": "原片原声", "type": "V"},
+        "in:revision": {"row": 4, "label": "续接返修", "type": "F"}
+      }
+    },
+    "voice": {
+      "order": 6,
+      "title": "角色配音与口型核对",
+      "titleWrap": 4,
+      "roleWrap": 8,
+      "role": "分角色制作样音，另查试片发声时机。",
+      "tags": ["Seed-TTS 3.0", "RVC v2"],
+      "accent": "A",
+      "x": 1248,
+      "y": 400,
+      "steps": {
+        "voice-1": "分句与音色配置",
+        "voice-2": "语音合成与情绪调校",
+        "voice-3": "角色音色转换与试听",
+        "voice-4": "说话人与口型核查"
+      },
+      "ports": {
+        "in:dialogue": {"row": 2, "label": "台词表", "type": "T"},
+        "in:video": {"row": 1, "label": "原片原声", "type": "V"},
+        "out:checks": {"row": 2, "label": "核查与试听", "type": "R"},
+        "in:revision": {"row": 3, "label": "对白返修", "type": "F"}
+      }
+    },
+    "review": {
+      "order": 7,
+      "title": "质量验收与版本归档",
+      "titleWrap": 4,
+      "roleWrap": 10,
+      "role": "对齐原片，定位偏差，追溯制作版本。",
+      "tags": ["FFmpeg", "制作台账"],
+      "accent": "R",
+      "x": 1560,
+      "y": 200,
+      "steps": {
+        "review-1": "原片解码与规格核验",
+        "review-2": "统一时基与同步对照",
+        "review-3": "动作与对白偏差定位",
+        "review-4": "版本归档与来源追溯"
+      },
+      "ports": {
+        "out:archive": {"row": 2, "label": "对照与归档", "type": "R", "external": true},
+        "in:segments": {"row": 2, "label": "片段与参数", "type": "V"},
+        "in:tracks": {"row": 1, "label": "时轴与轨迹", "type": "D"},
+        "in:checks": {"row": 3, "label": "核查与试听", "type": "R"},
+        "out:revision": {"row": 3, "label": "返修意见", "type": "F"}
+      }
+    }
+  },
+  "links": {
+    "story-to-assets": {
+      "fromPort": "out:brief",
+      "toPort": "in:brief",
+      "route": "中线",
+      "caption": "角色与道具需求",
+      "style": "transfer"
+    },
+    "assets-to-previs": {
+      "fromPort": "out:models",
+      "toPort": "in:models",
+      "route": "中线",
+      "caption": "可供预演的角色与场景",
+      "style": "transfer"
+    },
+    "previs-to-keyframes": {
+      "fromPort": "out:composition",
+      "toPort": "in:composition",
+      "route": "中线",
+      "caption": "同帧空场与站位依据",
+      "style": "solid"
+    },
+    "keyframes-to-motion": {
+      "fromPort": "out:frame-package",
+      "toPort": "in:frame-package",
+      "route": "上行",
+      "caption": "彩色关键帧、已核对的输入清单",
+      "style": "review"
+    },
+    "motion-to-review": {
+      "fromPort": "out:segments",
+      "toPort": "in:segments",
+      "route": "下行",
+      "caption": "分段原片及生成原声、各路续拍帧与实际参数",
+      "style": "solid"
+    },
+    "story-to-previs": {
+      "fromPort": "out:timing",
+      "toPort": "in:timing",
+      "route": "U1",
+      "caption": "表演节拍与视角、分角色台词时间表",
+      "style": "transfer"
+    },
+    "assets-to-keyframes": {
+      "fromPort": "out:reference",
+      "toPort": "in:reference",
+      "route": "U2",
+      "caption": "分角色四视图、机位与材质参考",
+      "style": "transfer"
+    },
+    "assets-to-motion": {
+      "fromPort": "out:characters",
+      "toPort": "in:characters",
+      "route": "U4",
+      "caption": "分角色四视图",
+      "style": "transfer"
+    },
+    "previs-to-motion": {
+      "fromPort": "out:depth",
+      "toPort": "in:depth",
+      "route": "U3",
+      "caption": "动作深度序列",
+      "style": "transfer"
+    },
+    "previs-to-review": {
+      "fromPort": "out:tracks",
+      "toPort": "in:tracks",
+      "route": "U5",
+      "caption": "预演时轴和轨迹",
+      "style": "transfer"
+    },
+    "story-to-voice": {
+      "fromPort": "out:dialogue",
+      "toPort": "in:dialogue",
+      "route": "下方直通",
+      "caption": "分角色台词时间表，可独立准备样音",
+      "style": "transfer"
+    },
+    "motion-to-voice": {
+      "fromPort": "out:video",
+      "toPort": "in:video",
+      "route": "列间折回",
+      "caption": "带生成原声的分段原片，核查说话人和口型",
+      "style": "transfer"
+    },
+    "voice-to-review": {
+      "fromPort": "out:checks",
+      "toPort": "in:checks",
+      "route": "上行核对",
+      "caption": "对白与口型问题记录、独立干声与换声试听",
+      "style": "transfer",
+      "secondary": "A"
+    },
+    "review-back-previs": {
+      "fromPort": "out:revision",
+      "toPort": "in:revision",
+      "route": "B4",
+      "caption": "道具穿插或动作路径有误",
+      "style": "return"
+    },
+    "review-back-keyframes": {
+      "fromPort": "out:revision",
+      "toPort": "in:revision",
+      "route": "B3",
+      "caption": "场景朝向、服饰或道具数量错误",
+      "style": "return"
+    },
+    "review-back-motion": {
+      "fromPort": "out:revision",
+      "toPort": "in:revision",
+      "route": "B2",
+      "caption": "续拍跳变或重复动作",
+      "style": "return"
+    },
+    "review-back-voice": {
+      "fromPort": "out:revision",
+      "toPort": "in:revision",
+      "route": "B1",
+      "caption": "台词、音色或说话人不符",
+      "style": "return"
+    }
+  }
+}

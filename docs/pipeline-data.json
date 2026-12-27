@@ -1,0 +1,273 @@
+{
+  "macroNodes": [
+    {
+      "id": "story",
+      "subPipeline": {
+        "steps": [
+          {
+            "id": "story-1",
+            "status": "parallel"
+          },
+          {
+            "id": "story-2",
+            "status": "parallel"
+          },
+          {
+            "id": "story-3",
+            "status": "case"
+          },
+          {
+            "id": "story-4",
+            "status": "case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "assets",
+      "subPipeline": {
+        "steps": [
+          {
+            "id": "assets-1",
+            "status": "current"
+          },
+          {
+            "id": "assets-2",
+            "status": "current"
+          },
+          {
+            "id": "assets-3",
+            "status": "parallel"
+          },
+          {
+            "id": "assets-4",
+            "status": "test"
+          }
+        ]
+      }
+    },
+    {
+      "id": "previs",
+      "subPipeline": {
+        "steps": [
+          {
+            "id": "previs-1",
+            "status": "case"
+          },
+          {
+            "id": "previs-2",
+            "status": "case"
+          },
+          {
+            "id": "previs-3",
+            "status": "case"
+          },
+          {
+            "id": "previs-4",
+            "status": "case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "keyframes",
+      "subPipeline": {
+        "steps": [
+          {
+            "id": "keyframes-1",
+            "status": "parallel"
+          },
+          {
+            "id": "keyframes-2",
+            "status": "case"
+          },
+          {
+            "id": "keyframes-3",
+            "status": "case"
+          },
+          {
+            "id": "keyframes-4",
+            "status": "test"
+          }
+        ]
+      }
+    },
+    {
+      "id": "motion",
+      "subPipeline": {
+        "steps": [
+          {
+            "id": "motion-1",
+            "status": "current"
+          },
+          {
+            "id": "motion-2",
+            "status": "parallel"
+          },
+          {
+            "id": "motion-3",
+            "status": "test"
+          },
+          {
+            "id": "motion-4",
+            "status": "case"
+          },
+          {
+            "id": "motion-5",
+            "status": "case"
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "subPipeline": {
+        "steps": [
+          {
+            "id": "voice-1",
+            "status": "current"
+          },
+          {
+            "id": "voice-2",
+            "status": "current"
+          },
+          {
+            "id": "voice-3",
+            "status": "current"
+          },
+          {
+            "id": "voice-4",
+            "status": "test"
+          }
+        ]
+      }
+    },
+    {
+      "id": "review",
+      "subPipeline": {
+        "steps": [
+          {
+            "id": "review-1",
+            "status": "case"
+          },
+          {
+            "id": "review-2",
+            "status": "case"
+          },
+          {
+            "id": "review-3",
+            "status": "test"
+          },
+          {
+            "id": "review-4",
+            "status": "case"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "story-to-assets",
+      "source": "story",
+      "target": "assets",
+      "kind": "main"
+    },
+    {
+      "id": "assets-to-previs",
+      "source": "assets",
+      "target": "previs",
+      "kind": "main"
+    },
+    {
+      "id": "previs-to-keyframes",
+      "source": "previs",
+      "target": "keyframes",
+      "kind": "main"
+    },
+    {
+      "id": "keyframes-to-motion",
+      "source": "keyframes",
+      "target": "motion",
+      "kind": "main"
+    },
+    {
+      "id": "motion-to-review",
+      "source": "motion",
+      "target": "review",
+      "kind": "main"
+    },
+    {
+      "id": "story-to-previs",
+      "source": "story",
+      "target": "previs",
+      "kind": "support"
+    },
+    {
+      "id": "assets-to-keyframes",
+      "source": "assets",
+      "target": "keyframes",
+      "kind": "support"
+    },
+    {
+      "id": "assets-to-motion",
+      "source": "assets",
+      "target": "motion",
+      "kind": "support"
+    },
+    {
+      "id": "previs-to-motion",
+      "source": "previs",
+      "target": "motion",
+      "kind": "support"
+    },
+    {
+      "id": "previs-to-review",
+      "source": "previs",
+      "target": "review",
+      "kind": "support"
+    },
+    {
+      "id": "story-to-voice",
+      "source": "story",
+      "target": "voice",
+      "kind": "parallel"
+    },
+    {
+      "id": "motion-to-voice",
+      "source": "motion",
+      "target": "voice",
+      "kind": "check"
+    },
+    {
+      "id": "voice-to-review",
+      "source": "voice",
+      "target": "review",
+      "kind": "check"
+    },
+    {
+      "id": "review-back-previs",
+      "source": "review",
+      "target": "previs",
+      "kind": "feedback"
+    },
+    {
+      "id": "review-back-keyframes",
+      "source": "review",
+      "target": "keyframes",
+      "kind": "feedback"
+    },
+    {
+      "id": "review-back-motion",
+      "source": "review",
+      "target": "motion",
+      "kind": "feedback"
+    },
+    {
+      "id": "review-back-voice",
+      "source": "review",
+      "target": "voice",
+      "kind": "feedback"
+    }
+  ]
+}

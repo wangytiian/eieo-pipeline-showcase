@@ -1,0 +1,212 @@
+{
+  "story": {
+    "note": "先明确视角与动作，再把对白落到表演节拍上。",
+    "inputs": [
+      {"key": "idea", "label": "创意与设定", "type": "T", "port": "in:intent"},
+      {"key": "action", "label": "表演问题", "type": "T", "port": "in:intent"}
+    ],
+    "outputs": [
+      {"key": "brief", "label": "角色与道具", "type": "T", "port": "out:brief"},
+      {"key": "timing", "label": "节拍与视角", "type": "T", "port": "out:timing"},
+      {"key": "dialogue", "label": "台词时间表", "type": "T", "port": "out:dialogue"}
+    ],
+    "steps": {
+      "story-1": {"col": 0, "row": -1, "output": "带出处和时码的表演笔记"},
+      "story-2": {"col": 1, "row": -1, "output": "版本化分镜草稿"},
+      "story-3": {"col": 2, "row": 0, "output": "可排练的动作要求"},
+      "story-4": {"col": 3, "row": 0, "output": "分角色台词时间表"}
+    },
+    "edges": [
+      {"from": "in:idea", "to": "story-1", "type": "T"},
+      {"from": "story-1", "to": "story-2", "type": "T"},
+      {"from": "story-2", "to": "story-3", "type": "T", "optional": true, "label": "可参考"},
+      {"from": "in:action", "to": "story-3", "type": "T", "lane": 13},
+      {"from": "story-3", "to": "story-4", "type": "T"},
+      {"from": "story-3", "to": "out:brief", "type": "T", "lane": -111},
+      {"from": "story-4", "to": "out:timing", "type": "T"},
+      {"from": "story-4", "to": "out:dialogue", "type": "T"}
+    ]
+  },
+  "assets": {
+    "note": "外观、机位和模型可以分别选取。形变测试只说明被测动作的表现。",
+    "inputs": [
+      {"key": "brief", "label": "角色与道具", "type": "T", "port": "in:brief"},
+      {"key": "scene", "label": "场景索引", "type": "D", "port": null},
+      {"key": "library", "label": "模型版本", "type": "D", "port": null}
+    ],
+    "outputs": [
+      {"key": "characters", "label": "角色四视图", "type": "I", "port": "out:characters"},
+      {"key": "reference", "label": "机位与材质", "type": "I", "port": "out:reference"},
+      {"key": "models", "label": "预演资产", "type": "D", "port": "out:models"},
+      {"key": "measure", "label": "局部测量", "type": "R", "port": null}
+    ],
+    "steps": {
+      "assets-1": {"col": 0, "row": -1, "output": "角色参考与辨识要点"},
+      "assets-2": {"col": 0, "row": 0, "output": "机位与材质参考"},
+      "assets-3": {"col": 0, "row": 1, "output": "模型版本及动作限制"},
+      "assets-4": {"col": 1, "row": 1, "output": "同帧对照与测量记录"}
+    },
+    "edges": [
+      {"from": "in:brief", "to": "assets-1", "type": "T"},
+      {"from": "in:scene", "to": "assets-2", "type": "D"},
+      {"from": "in:library", "to": "assets-3", "type": "D"},
+      {"from": "assets-1", "to": "out:characters", "type": "I", "lane": -184},
+      {"from": "assets-2", "to": "out:reference", "type": "I"},
+      {"from": "assets-3", "to": "out:models", "type": "D", "lane": 94},
+      {"from": "assets-3", "to": "assets-4", "type": "D", "optional": true, "label": "可选"},
+      {"from": "assets-4", "to": "out:measure", "type": "R", "optional": true, "label": "附测量"}
+    ]
+  },
+  "previs": {
+    "note": "同一段排演可分别输出轨迹、同帧画面和空间深度。",
+    "inputs": [
+      {"key": "timing", "label": "节拍与台词", "type": "T", "port": "in:timing"},
+      {"key": "models", "label": "角色与场景", "type": "D", "port": "in:models"},
+      {"key": "revision", "label": "动作返修", "type": "F", "port": "in:revision"}
+    ],
+    "outputs": [
+      {"key": "tracks", "label": "时轴与轨迹", "type": "D", "port": "out:tracks"},
+      {"key": "composition", "label": "同帧依据", "type": "I", "port": "out:composition"},
+      {"key": "depth", "label": "深度序列", "type": "D", "port": "out:depth"}
+    ],
+    "steps": {
+      "previs-1": {"col": 0, "row": 0, "output": "带时轴的三维预演"},
+      "previs-2": {"col": 1, "row": -0.5, "output": "候选帧与运动轨迹"},
+      "previs-3": {"col": 1, "row": 0.5, "output": "深度序列与同帧参考"},
+      "previs-4": {"col": 2, "row": 0.5, "output": "分段动作参考与帧对应表"}
+    },
+    "edges": [
+      {"from": "in:timing", "to": "previs-1", "type": "T"},
+      {"from": "in:models", "to": "previs-1", "type": "D"},
+      {"from": "previs-1", "to": "previs-2", "type": "D"},
+      {"from": "previs-1", "to": "previs-3", "type": "D"},
+      {"from": "previs-2", "to": "out:tracks", "type": "D", "lane": -118},
+      {"from": "previs-2", "to": "out:composition", "type": "I", "lane": -92},
+      {"from": "previs-2", "to": "previs-4", "type": "D"},
+      {"from": "previs-3", "to": "previs-4", "type": "D"},
+      {"from": "previs-4", "to": "out:depth", "type": "D"}
+    ]
+  },
+  "keyframes": {
+    "note": "机位匹配时复用空场。缺少同角度素材时，再按原相机重建布景。",
+    "inputs": [
+      {"key": "composition", "label": "同帧依据", "type": "I", "port": "in:composition"},
+      {"key": "reference", "label": "视图与机位", "type": "I", "port": "in:reference"},
+      {"key": "revision", "label": "画面返修", "type": "F", "port": "in:revision"}
+    ],
+    "outputs": [
+      {"key": "frame-package", "label": "帧与清单", "type": "I", "port": "out:frame-package"}
+    ],
+    "steps": {
+      "keyframes-1": {"col": 0, "row": 0, "output": "空场取用方案"},
+      "keyframes-2": {"col": 1, "row": -1, "output": "同机位空场底图"},
+      "keyframes-3": {"col": 2, "row": 0, "output": "逐镜输入清单与提示词"},
+      "keyframes-4": {"col": 3, "row": 0, "output": "试拍用关键帧与审阅意见"}
+    },
+    "edges": [
+      {"from": "in:composition", "to": "keyframes-1", "type": "I"},
+      {"from": "keyframes-1", "to": "keyframes-3", "type": "I", "lane": 0, "label": "机位匹配 · 复用"},
+      {"from": "keyframes-1", "to": "keyframes-2", "type": "I", "optional": true, "label": "需补景"},
+      {"from": "keyframes-2", "to": "keyframes-3", "type": "I"},
+      {"from": "in:reference", "to": "keyframes-3", "type": "I", "lane": 110, "label": "角色与机位参考"},
+      {"from": "keyframes-3", "to": "keyframes-4", "type": "I"},
+      {"from": "keyframes-4", "to": "out:frame-package", "type": "I"}
+    ]
+  },
+  "motion": {
+    "note": "生成前核对版本与授权。不同路径各自保留原片，从各自的剪辑点续拍。",
+    "inputs": [
+      {"key": "frame-package", "label": "帧与清单", "type": "I", "port": "in:frame-package"},
+      {"key": "characters", "label": "角色四视图", "type": "I", "port": "in:characters"},
+      {"key": "depth", "label": "动作深度", "type": "D", "port": "in:depth"},
+      {"key": "revision", "label": "续接返修", "type": "F", "port": "in:revision"}
+    ],
+    "outputs": [
+      {"key": "first", "label": "首段原片", "type": "V", "port": "out:segments"},
+      {"key": "next", "label": "续段与参数", "type": "V", "port": "out:segments"},
+      {"key": "video", "label": "原片原声", "type": "V", "port": "out:video"}
+    ],
+    "steps": {
+      "motion-1": {"col": 0, "row": 0, "output": "本次可执行的任务版本"},
+      "motion-2": {"col": 1, "row": 0, "output": "生成路径和输入范围"},
+      "motion-3": {"col": 2, "row": -1, "output": "参考组合与偏差记录"},
+      "motion-4": {"col": 3, "row": 0, "output": "各路径首段原片与参数"},
+      "motion-5": {"col": 4, "row": 0, "output": "续段原片与接缝对照"}
+    },
+    "edges": [
+      {"from": "in:frame-package", "to": "motion-1", "type": "I"},
+      {"from": "in:characters", "to": "motion-1", "type": "I"},
+      {"from": "in:depth", "to": "motion-1", "type": "D"},
+      {"from": "motion-1", "to": "motion-2", "type": "R"},
+      {"from": "motion-2", "to": "motion-4", "type": "I", "lane": 13, "label": "按选定路径试拍"},
+      {"from": "motion-2", "to": "motion-3", "type": "I", "optional": true, "label": "可选"},
+      {"from": "motion-3", "to": "motion-4", "type": "R", "optional": true, "label": "试验"},
+      {"from": "motion-4", "to": "motion-5", "type": "V"},
+      {"from": "motion-4", "to": "out:first", "type": "V", "lane": -106},
+      {"from": "motion-5", "to": "out:next", "type": "V"},
+      {"from": "motion-5", "to": "out:video", "type": "V"}
+    ]
+  },
+  "voice": {
+    "note": "台词和配置可以先做试听。核对口型时，单独回看视频里的原声。",
+    "inputs": [
+      {"key": "dialogue", "label": "分角色台词", "type": "T", "port": "in:dialogue"},
+      {"key": "voices", "label": "音色配置", "type": "A", "port": null},
+      {"key": "video", "label": "原片原声", "type": "V", "port": "in:video"},
+      {"key": "revision", "label": "对白返修", "type": "F", "port": "in:revision"}
+    ],
+    "outputs": [
+      {"key": "dry", "label": "分句干声", "type": "A", "port": "out:checks"},
+      {"key": "audition", "label": "换声试听", "type": "A", "port": "out:checks"},
+      {"key": "notes", "label": "口型记录", "type": "R", "port": "out:checks"}
+    ],
+    "steps": {
+      "voice-1": {"col": 0, "row": -0.5, "output": "分句表与声音来源"},
+      "voice-2": {"col": 1, "row": -0.5, "output": "分句干声"},
+      "voice-3": {"col": 2, "row": -0.5, "output": "内部换声样音"},
+      "voice-4": {"col": 1, "row": 0.5, "output": "带时码的声画问题记录"}
+    },
+    "edges": [
+      {"from": "in:dialogue", "to": "voice-1", "type": "T"},
+      {"from": "in:voices", "to": "voice-1", "type": "A"},
+      {"from": "voice-1", "to": "voice-2", "type": "T"},
+      {"from": "voice-2", "to": "voice-3", "type": "A"},
+      {"from": "voice-2", "to": "out:dry", "type": "A", "lane": -196},
+      {"from": "voice-3", "to": "out:audition", "type": "A"},
+      {"from": "in:video", "to": "voice-4", "type": "V", "lane": 92, "label": "原声核对"},
+      {"from": "voice-4", "to": "out:notes", "type": "R", "lane": 92}
+    ]
+  },
+  "review": {
+    "note": "对齐时间后定位偏差，返修意见和归档记录分开交付。试听单独验收。",
+    "inputs": [
+      {"key": "segments", "label": "原片与参数", "type": "V", "port": "in:segments"},
+      {"key": "tracks", "label": "预演轨迹", "type": "D", "port": "in:tracks"},
+      {"key": "check", "label": "核对记录", "type": "R", "port": "in:checks"},
+      {"key": "versions", "label": "版本材料", "type": "R", "port": null},
+      {"key": "audition", "label": "独立试听", "type": "A", "port": "in:checks"}
+    ],
+    "outputs": [
+      {"key": "sample", "label": "对照样片", "type": "V", "port": "out:archive"},
+      {"key": "revision", "label": "返修意见", "type": "F", "port": "out:revision"},
+      {"key": "archive", "label": "版本记录", "type": "R", "port": "out:archive"}
+    ],
+    "steps": {
+      "review-1": {"col": 0, "row": -0.5, "output": "原片规格与差异记录"},
+      "review-2": {"col": 1, "row": -0.5, "output": "同步对照样片"},
+      "review-3": {"col": 2, "row": -0.5, "output": "分类返修意见"},
+      "review-4": {"col": 1, "row": 0.5, "output": "可追溯的制作记录"}
+    },
+    "edges": [
+      {"from": "in:segments", "to": "review-1", "type": "V"},
+      {"from": "review-1", "to": "review-2", "type": "V"},
+      {"from": "review-2", "to": "review-3", "type": "V"},
+      {"from": "review-2", "to": "out:sample", "type": "V", "lane": -196},
+      {"from": "in:tracks", "to": "review-3", "type": "D", "lane": -12},
+      {"from": "in:check", "to": "review-3", "type": "R", "lane": 12},
+      {"from": "in:versions", "to": "review-4", "type": "R", "lane": 92},
+      {"from": "review-3", "to": "out:revision", "type": "F"},
+      {"from": "review-4", "to": "out:archive", "type": "R", "lane": 92}
+    ]
+  }
+}
